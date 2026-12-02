@@ -2,9 +2,26 @@
 
 Portfolio demo of a real-time object-detection pipeline aimed at edge devices (NVIDIA Jetson, Raspberry Pi, or any machine with ONNX Runtime). It reads a camera, an RTSP URL, or a video file, runs a YOLO model exported to ONNX, tracks boxes with a small SORT-style filter, and publishes zone-enter / zone-exit events over HTTP or MQTT.
 
-This is a readable Python pipeline for a public GitHub profile, not a production safety system and not a replacement for NVIDIA DeepStream. The numbers in [Benchmarks](#benchmarks) were measured on one CPU virtual machine. Nothing in this repository was timed on a Jetson or a Raspberry Pi.
+This is a readable Python pipeline for a public GitHub profile, not a production safety system and not a replacement for NVIDIA DeepStream. The numbers in [Benchmarks](#benchmarks) were measured on one CPU virtual machine while preparing this demo. Later paper measurements, including a Jetson Thor round, are described in [Paper](#paper).
 
 The Python code is [MIT](LICENSE). The YOLOv8n weights the download script fetches are not included here and are under a different license (Ultralytics YOLOv8 is AGPL-3.0).
+
+
+## Paper
+
+A methods paper uses this pipeline as its case study:
+
+**Mean FPS Is Not Enough: A Reproducible, Tail-Aware Protocol for Benchmarking Edge Object Detectors, with a Case Study on ONNX Runtime Thread Contention**
+
+Authors: Arpan Bom and Suryodaya Shahi.
+
+The measured pipeline is this repository at commit `6e1097c` (2026-10-14). Scripts for the later labeled rounds reported in the paper (CPU thread sweeps under recorded load, the 1,000-frame one-count-per-settle protocol, a Windows desktop round, and Jetson Thor CPU and TensorRT rounds) are in [`benchmarks/`](benchmarks/). Those scripts are MIT licensed with the rest of this repository. A short reproduce guide is in [`benchmarks/README.md`](benchmarks/README.md).
+
+YOLOv8n weights are Ultralytics weights (AGPL-3.0) and are not included here. Obtain an export yourself, for example with `scripts/download_model.py` or `scripts/export_model.py`. COCO val2017 images and annotations are subject to the terms of that collection and are not redistributed in this repository. ONNX Runtime is the execution library under test.
+
+Raw per-frame timing arrays and analysis outputs are not in this repository. They are available from the corresponding author on reasonable request.
+
+This section is not a venue or preprint link. The manuscript has not been posted yet.
 
 ## Features
 
@@ -47,6 +64,7 @@ scripts/export_model.py  optional; needs the export extra
 scripts/make_sample_video.py
 samples/                 synthetic.mp4 and a few PNGs
 tests/                   no GPU, no weight download
+benchmarks/              paper measurement scripts (see Paper above)
 ```
 
 ## Run
@@ -119,7 +137,7 @@ This image was not built in the environment used to prepare the demo (no Docker 
 
 `deploy/Dockerfile.jetson` is a starting point for JetPack 6 / L4T r36. It was not built or run on a Jetson for this repo. Pick a base tag that matches the board (`cat /etc/nv_tegra_release`); the file's default `nvcr.io/nvidia/l4t-jetpack:r36.4.0` is an example, not a result. The PyPI `onnxruntime` wheel is CPU-only. CUDA and TensorRT execution providers on Jetson come from a JetPack-matched build. Install that runtime first if you need `TensorrtExecutionProvider` or `CUDAExecutionProvider`, then put those names first in `model.providers`.
 
-On a 64-bit Raspberry Pi, install the same Python package and leave the provider on `CPUExecutionProvider`. Capture goes through OpenCV. A camera that shows up as `/dev/video0` can use `configs/camera.yaml`. A libcamera-only device is not set up by this demo; bridge it to V4L2 (for example with `libcamerify`) or the open will fail. No Pi or Jetson timings are listed below.
+On a 64-bit Raspberry Pi, install the same Python package and leave the provider on `CPUExecutionProvider`. Capture goes through OpenCV. A camera that shows up as `/dev/video0` can use `configs/camera.yaml`. A libcamera-only device is not set up by this demo; bridge it to V4L2 (for example with `libcamerify`) or the open will fail. No Raspberry Pi timings are listed in the table below. Jetson Thor measurements from the paper are not copied into that table; see [Paper](#paper).
 
 ## Benchmarks
 
