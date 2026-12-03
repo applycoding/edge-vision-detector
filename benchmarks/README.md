@@ -2,9 +2,9 @@
 
 These scripts produced the later labeled rounds in:
 
-**Mean FPS Is Not Enough: A Reproducible, Tail-Aware Protocol for Benchmarking Edge Object Detectors, with a Case Study on ONNX Runtime Thread Contention**
+**Mean FPS Is Not Enough: How Edge Detector Papers Report Latency, and a Tail-Aware Protocol Tested on Three Machines**
 
-Authors: Arpan Bom and Suryodaya Shahi.
+Authors: Arpan Bom and Suryodaya Bikram Shahi.
 
 The pipeline under test is this repository at commit `6e1097c` (2026-10-14). Percentiles will not match on a different machine. That non-portability is a finding of the paper, not a bug in the scripts.
 
@@ -88,3 +88,7 @@ python jetson_tensorrt_sweep.py --coco-dir "$COCO_DIR" --model "$YOLOV8N_ONNX" \
 ```
 
 Write results under `results/` in this folder (that directory is gitignored). Do not commit timing JSON, engine files, weights, or COCO images.
+
+## Revision rounds
+
+Scripts for the rounds added in the revision (Windows default threads at Normal priority, Jetson Thor locked clocks and energy, `trtexec` GPU-only time, VM default-thread and YOLO11n rounds, block bootstrap) are in [`revision/`](revision/README.md).

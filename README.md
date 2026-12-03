@@ -11,11 +11,11 @@ The Python code is [MIT](LICENSE). The YOLOv8n weights the download script fetch
 
 A methods paper uses this pipeline as its case study:
 
-**Mean FPS Is Not Enough: A Reproducible, Tail-Aware Protocol for Benchmarking Edge Object Detectors, with a Case Study on ONNX Runtime Thread Contention**
+**Mean FPS Is Not Enough: How Edge Detector Papers Report Latency, and a Tail-Aware Protocol Tested on Three Machines**
 
-Authors: Arpan Bom and Suryodaya Shahi.
+Authors: Arpan Bom and Suryodaya Bikram Shahi.
 
-The measured pipeline is this repository at commit `6e1097c` (2026-10-14). Scripts for the later labeled rounds reported in the paper (CPU thread sweeps under recorded load, the 1,000-frame one-count-per-settle protocol, a Windows desktop round, and Jetson Thor CPU and TensorRT rounds) are in [`benchmarks/`](benchmarks/). Those scripts are MIT licensed with the rest of this repository. A short reproduce guide is in [`benchmarks/README.md`](benchmarks/README.md).
+The measured pipeline is this repository at commit `6e1097c` (2026-10-14). Scripts for the later labeled rounds reported in the paper (CPU thread sweeps under recorded load, the 1,000-frame one-count-per-settle protocol, a Windows desktop round, and Jetson Thor CPU and TensorRT rounds) are in [`benchmarks/`](benchmarks/). Those scripts are MIT licensed with the rest of this repository. A short reproduce guide is in [`benchmarks/README.md`](benchmarks/README.md). Scripts for the revision rounds (Windows ORT default at Normal priority, Jetson Thor with locked clocks, energy per frame, GPU-only TensorRT time with `trtexec`, VM default-thread and YOLO11n rounds, and the block bootstrap) are in [`benchmarks/revision/`](benchmarks/revision/).
 
 YOLOv8n weights are Ultralytics weights (AGPL-3.0) and are not included here. Obtain an export yourself, for example with `scripts/download_model.py` or `scripts/export_model.py`. COCO val2017 images and annotations are subject to the terms of that collection and are not redistributed in this repository. ONNX Runtime is the execution library under test.
 
